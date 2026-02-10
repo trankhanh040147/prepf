@@ -17,6 +17,8 @@ import (
 
 	"charm.land/fantasy"
 	"github.com/charmbracelet/catwalk/pkg/catwalk"
+	"golang.org/x/sync/errgroup"
+
 	"github.com/trankhanh040147/prepf/internal/agent/hyper"
 	"github.com/trankhanh040147/prepf/internal/agent/prompt"
 	"github.com/trankhanh040147/prepf/internal/agent/tools"
@@ -29,7 +31,6 @@ import (
 	"github.com/trankhanh040147/prepf/internal/oauth/copilot"
 	"github.com/trankhanh040147/prepf/internal/permission"
 	"github.com/trankhanh040147/prepf/internal/session"
-	"golang.org/x/sync/errgroup"
 
 	"charm.land/fantasy/providers/anthropic"
 	"charm.land/fantasy/providers/azure"
@@ -119,6 +120,10 @@ func (c *coordinator) getPromptForMode(mode string) (*prompt.Prompt, error) {
 		p, err = mockPrompt(prompt.WithWorkingDir(c.cfg.WorkingDir()))
 	case "gym":
 		p, err = gymPrompt(prompt.WithWorkingDir(c.cfg.WorkingDir()))
+	case "knowledge":
+		p, err = knowledgePrompt(prompt.WithWorkingDir(c.cfg.WorkingDir()))
+	case "vocab":
+		p, err = vocabPrompt(prompt.WithWorkingDir(c.cfg.WorkingDir()))
 	default:
 		p, err = coderPrompt(prompt.WithWorkingDir(c.cfg.WorkingDir()))
 	}

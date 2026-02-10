@@ -23,6 +23,12 @@ var mockPromptTmpl []byte
 //go:embed templates/gym.md.tpl
 var gymPromptTmpl []byte
 
+//go:embed templates/knowledge.md.tpl
+var knowledgePromptTmpl []byte
+
+//go:embed templates/vocab.md.tpl
+var vocabPromptTmpl []byte
+
 func coderPrompt(opts ...prompt.Option) (*prompt.Prompt, error) {
 	systemPrompt, err := prompt.NewPrompt("coder", string(coderPromptTmpl), opts...)
 	if err != nil {
@@ -57,6 +63,22 @@ func mockPrompt(opts ...prompt.Option) (*prompt.Prompt, error) {
 
 func gymPrompt(opts ...prompt.Option) (*prompt.Prompt, error) {
 	systemPrompt, err := prompt.NewPrompt("gym", string(gymPromptTmpl), opts...)
+	if err != nil {
+		return nil, err
+	}
+	return systemPrompt, nil
+}
+
+func knowledgePrompt(opts ...prompt.Option) (*prompt.Prompt, error) {
+	systemPrompt, err := prompt.NewPrompt("knowledge", string(knowledgePromptTmpl), opts...)
+	if err != nil {
+		return nil, err
+	}
+	return systemPrompt, nil
+}
+
+func vocabPrompt(opts ...prompt.Option) (*prompt.Prompt, error) {
+	systemPrompt, err := prompt.NewPrompt("vocab", string(vocabPromptTmpl), opts...)
 	if err != nil {
 		return nil, err
 	}

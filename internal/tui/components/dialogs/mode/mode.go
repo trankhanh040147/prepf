@@ -5,6 +5,7 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+
 	"github.com/trankhanh040147/prepf/internal/tui/components/core"
 	"github.com/trankhanh040147/prepf/internal/tui/components/dialogs"
 	"github.com/trankhanh040147/prepf/internal/tui/styles"
@@ -34,6 +35,16 @@ var (
 		Name: "Gym (Training)",
 		Desc: "Targeted practice questions with immediate feedback",
 	}
+	ModeKnowledge = ModeOption{
+		ID:   "knowledge",
+		Name: "Knowledge (Learning)",
+		Desc: "Deep dive into concepts with detailed explanations",
+	}
+	ModeVocab = ModeOption{
+		ID:   "vocab",
+		Name: "Vocab (English Learning)",
+		Desc: "Let's learn vocabulary!",
+	}
 )
 
 type modeDialogCmp struct {
@@ -52,7 +63,7 @@ func NewModeDialogCmp() ModeDialog {
 	help := help.New()
 	help.Styles = t.S().Help
 
-	options := []ModeOption{ModeMock, ModeGym}
+	options := []ModeOption{ModeMock, ModeGym, ModeKnowledge, ModeVocab}
 
 	s := &modeDialogCmp{
 		selectedIndex: 0,
